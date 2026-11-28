@@ -687,7 +687,7 @@
   {
    "name": "HIS-201",
    "slug": "his201",
-   "count": 2009,
+   "count": 2067,
    "topics": [
     {
      "name": "Ch 10-13 Quiz Review",
@@ -701,6 +701,37 @@
        "order": 1,
        "count": 45,
        "file": "his201-ch10-13-quiz-review.json"
+      }
+     ]
+    },
+    {
+     "name": "Ch 14-16 Quizzes",
+     "slug": "ch-14-16-quizzes",
+     "count": 58,
+     "decks": [
+      {
+       "id": "his201-ch14-quiz",
+       "title": "HIS-201 Ch 14 Quiz",
+       "short": "Ch 14 Quiz",
+       "order": 1,
+       "count": 20,
+       "file": "his201-ch14-quiz.json"
+      },
+      {
+       "id": "his201-ch15-quiz",
+       "title": "HIS-201 Ch 15 Quiz",
+       "short": "Ch 15 Quiz",
+       "order": 2,
+       "count": 20,
+       "file": "his201-ch15-quiz.json"
+      },
+      {
+       "id": "his201-ch16-quiz",
+       "title": "HIS-201 Ch 16 Quiz",
+       "short": "Ch 16 Quiz",
+       "order": 3,
+       "count": 18,
+       "file": "his201-ch16-quiz.json"
       }
      ]
     },
@@ -2260,6 +2291,42 @@
    "subjectSlug": "his201",
    "topic": "Ch 10-13 Quiz Review",
    "topicSlug": "ch-10-13-quiz-review"
+  },
+  {
+   "id": "his201-ch14-quiz",
+   "title": "HIS-201 Ch 14 Quiz",
+   "short": "Ch 14 Quiz",
+   "order": 1,
+   "count": 20,
+   "file": "his201-ch14-quiz.json",
+   "subject": "HIS-201",
+   "subjectSlug": "his201",
+   "topic": "Ch 14-16 Quizzes",
+   "topicSlug": "ch-14-16-quizzes"
+  },
+  {
+   "id": "his201-ch15-quiz",
+   "title": "HIS-201 Ch 15 Quiz",
+   "short": "Ch 15 Quiz",
+   "order": 2,
+   "count": 20,
+   "file": "his201-ch15-quiz.json",
+   "subject": "HIS-201",
+   "subjectSlug": "his201",
+   "topic": "Ch 14-16 Quizzes",
+   "topicSlug": "ch-14-16-quizzes"
+  },
+  {
+   "id": "his201-ch16-quiz",
+   "title": "HIS-201 Ch 16 Quiz",
+   "short": "Ch 16 Quiz",
+   "order": 3,
+   "count": 18,
+   "file": "his201-ch16-quiz.json",
+   "subject": "HIS-201",
+   "subjectSlug": "his201",
+   "topic": "Ch 14-16 Quizzes",
+   "topicSlug": "ch-14-16-quizzes"
   },
   {
    "id": "his201-ch10-01-definitions",

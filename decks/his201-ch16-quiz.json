@@ -1,0 +1,101 @@
+{
+ "id": "his201-ch16-quiz",
+ "title": "HIS-201 Ch 16 Quiz",
+ "subject": "HIS-201",
+ "topic": "Ch 14-16 Quizzes",
+ "short": "Ch 16 Quiz",
+ "order": 3,
+ "count": 18,
+ "cards": [
+  {
+   "id": "c0",
+   "term": "Ch. 16 Q1: What was the first Union success of the war?",
+   "def": "holding the border states in the Union \"The Union scored an important triumph in holding the border states.\" First Bull Run was \"the Confederate victory at Bull Run,\" not a Union win (p. 367)."
+  },
+  {
+   "id": "c1",
+   "term": "Ch. 16 Q2 (True/False): The president who had served previously as secretary of war was Jefferson Davis.",
+   "def": "True. Jefferson Davis \"served as Franklin Pierce's secretary of war\" before becoming president of the Confederacy (p. 365)."
+  },
+  {
+   "id": "c2",
+   "term": "Ch. 16 Q3: At the beginning of the Civil War, which one of the following factors favored the South?",
+   "def": "the fact that the fighting would be on southern soil \"The South enjoyed definite strategic advantages. To be victorious, it did not need to invade the North—only to defend its own land and prevent the North from destroying its armies. Southern soldiers knew the topography of their home country better.\" The North, \"in contrast, had to invade and conquer the Confederacy\" (p. 365). The book gives the North the edge in transportation, manpower, and industry."
+  },
+  {
+   "id": "c3",
+   "term": "Ch. 16 Q4: The Battle of Antietam (or Sharpsburg as it was also known) was",
+   "def": "the bloodiest single day's fighting of the war. \"With almost 23,000 casualties, Antietam was the bloodiest single day of the war\" (p. 370). McClellan \"checked\" Lee's advance there; it was not a victory for Lee's army (p. 371)."
+  },
+  {
+   "id": "c4",
+   "term": "Ch. 16 Q5: Lincoln’s re-election in 1864 became far more likely when",
+   "def": "General William Sherman captured Atlanta. \"In early September, Sherman finally captured Atlanta. As Secretary of State Seward gleefully noted, 'Sherman and Farragut have knocked the bottom out of the Chicago [Democratic] nominations'\" (p. 385). Lincoln then won 55 percent of the popular vote and 212 electoral votes (p. 385)."
+  },
+  {
+   "id": "c5",
+   "term": "Ch. 16 Q6: One component of the Republican economic legislation passed during the war was the _____________, which provided 160 acres of public land to settlers who would farm for five years.",
+   "def": "Homestead Act. \"The Homestead Act of 1862 granted 160 acres of public land—the size of the traditional American family farm—to anyone (including women) who settled and improved the land for five years\" (p. 376). The Land Grant College Act (Morrill) financed public colleges, not 160-acre farms."
+  },
+  {
+   "id": "c6",
+   "term": "Ch. 16 Q7: What was Jefferson Davis’s central problem in organizing the South for war?",
+   "def": "In a society that prized states’ rights, Davis had to centralize authority. \"The Confederacy had been founded on the ideology of states' rights. Yet to meet the demands of war, Davis would need to increase the authority of the central government beyond anything the South had ever experienced\" (p. 366). Critics later protested \"that Davis was destroying states' rights, the cardinal principle of the Confederacy\" (p. 376)."
+  },
+  {
+   "id": "c7",
+   "term": "Ch. 16 Q8/18: During the Civil War, southern women played an especially important part as  (Ch. 16 quiz Q8 and Q18 are the same question.)",
+   "def": "managers of farms and plantations. \"Perhaps most important, with so many men fighting, women took charge of agricultural production. On a plantation the mistress often supervised the slaves as well as the wrenching shift from cotton to foodstuffs\" (p. 374)."
+  },
+  {
+   "id": "c8",
+   "term": "Ch. 16 Q9: Slaves in the border states and other areas not controlled by the Confederacy were freed by the _____________ Amendment.",
+   "def": "Thirteenth The Emancipation Proclamation did not cover areas not in rebellion: \"In all, about 830,000 of the nation's 4 million slaves were not covered by its provisions\" because Lincoln believed \"there was no legal right to apply the Proclamation to areas not in rebellion\" (p. 372). \"Lincoln and the Republicans insisted that a constitutional amendment was necessary to secure emancipation.\" \"By December enough states had ratified the Thirteenth Amendment to make it part of the Constitution\" (p. 386)."
+  },
+  {
+   "id": "c9",
+   "term": "Ch. 16 Q10/20: During the Civil War, Kansas and Missouri were  (Ch. 16 quiz Q10 said \"four major battles\"; Q20 said \"six major battles.\" Same question otherwise.)",
+   "def": "ravaged by guerilla bands from both sides. \"In Missouri, Union forces secured the state only after the Union victory at the Battle of Pea Ridge in March 1862. Even so, guerrilla warfare continued throughout the remainder of the war\" (p. 367). The book does not list four or six major battles there, and it does not say the two states were largely peaceful."
+  },
+  {
+   "id": "c10",
+   "term": "Ch. 16 Q11 (True/False): The Union victory at Vicksburg prompted Lee’s surrender.",
+   "def": "False. Vicksburg surrendered on July 4, 1863, when \"Grant had divided the Confederacy\" (p. 383). Lee surrendered almost two years later, \"on April 9, 1865,\" at Appomattox Court House (p. 388)."
+  },
+  {
+   "id": "c11",
+   "term": "Ch. 16 Q12: \"A house divided against itself cannot stand. . . . I do not expect the Union to be dissolved; I do not expect the house to fall; but I do expect it will cease to be divided. It will become all one thing, or all the other. . . .\" —Abraham Lincoln, 1858  The \"divided house\" referred to in this speech was caused primarily by",
+   "def": "slavery. \"In 1858 Lincoln had Proclaimed that an American 'house divided' could not stand and that the United States would eventually become either all slave or all free\" (p. 371)."
+  },
+  {
+   "id": "c12",
+   "term": "Ch. 16 Q13: The Battle of Gettysburg was significant because it",
+   "def": "inflicted a major loss on General Lee's army. \"Gettysburg did not end the war. But it did rob Lee of more than 25,000 men—a third of his force. Never again would he be in a position to take the fight to the North\" (p. 383)."
+  },
+  {
+   "id": "c13",
+   "term": "Ch. 16 Q14 (True/False): The Union victory at Vicksburg secured control of the Mississippi, dividing the Confederacy.",
+   "def": "True. With Vicksburg's fall, and then Port Hudson, \"the Mississippi was completely in Union hands. Grant had divided the Confederacy and isolated Arkansas, Texas, and part of Louisiana from the rest of the South\" (p. 383)."
+  },
+  {
+   "id": "c14",
+   "term": "Ch. 16 Q15: The content of the Constitution of the Confederate States of America indicated that a major difference between the South and the North concerned the understanding of",
+   "def": "the federal relationship of the states and the national government. \"The Confederacy had been founded on the ideology of states' rights\" (p. 366), later called \"the cardinal principle of the Confederacy\" (p. 376). The book quotes Alexander Stephens on \"the new Constitution [of the Confederate States of America],\" but that passage is about slavery as the Confederacy's \"cornerstone,\" not about the executive, Congress, or the Court (p. 359). The surrounding narrative supports a difference over how states related to the national government; it does not compare specific constitution clauses on the other choices."
+  },
+  {
+   "id": "c15",
+   "term": "Ch. 16 Q16: Which of the following IS NOT a true statement about the impact of the war?",
+   "def": "The exception is: The richest section of the country (in terms of white per capita wealth) became even richer. The opposite happened: \"southern wealth declined 43 percent, transforming what had been the richest section in the nation (on a white per-capita basis) into the poorest\" (p. 390). The other choices match the text: deaths were \"almost as many as in all the other wars the nation has fought from the Revolution through Vietnam combined\" (p. 390); \"the war dramatically changed the balance of power\" (p. 391); and \"The Union was perpetual... truly an indivisible nation\" (p. 391)."
+  },
+  {
+   "id": "c16",
+   "term": "Ch. 16 Q17: Dissidents in one southern state created which new border state?",
+   "def": "West Virginia \"In Virginia, internal divisions led to the creation of a new border state, as the hilly western counties, where slavery was not strong, refused to support the Confederacy. West Virginia was formally admitted to the Union in June 1863\" (p. 367)."
+  },
+  {
+   "id": "c17",
+   "term": "Ch. 16 Q19: The Civil War affected the northern economy by",
+   "def": "stimulating industrialization. Wartime government purchases made \"the economy boomed and business and agriculture prospered\" (p. 376). \"The war also stimulated the shift to mechanization,\" and \"the superiority of northern industry was an important factor in the war's eventual outcome\" (p. 377). One consequence was \"the creation of truly national industries\" (p. 390)."
+  }
+ ]
+}

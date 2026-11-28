@@ -687,7 +687,7 @@
   {
    "name": "HIS-201",
    "slug": "his201",
-   "count": 2067,
+   "count": 2097,
    "topics": [
     {
      "name": "Ch 10-13 Quiz Review",
@@ -707,7 +707,7 @@
     {
      "name": "Ch 14-16 Quizzes",
      "slug": "ch-14-16-quizzes",
-     "count": 58,
+     "count": 88,
      "decks": [
       {
        "id": "his201-ch14-quiz",
@@ -732,6 +732,30 @@
        "order": 3,
        "count": 18,
        "file": "his201-ch16-quiz.json"
+      },
+      {
+       "id": "his201-ch14-smartbook",
+       "title": "HIS-201 Ch 14 Smartbook",
+       "short": "Ch 14 Smartbook",
+       "order": 4,
+       "count": 10,
+       "file": "his201-ch14-smartbook.json"
+      },
+      {
+       "id": "his201-ch15-smartbook",
+       "title": "HIS-201 Ch 15 Smartbook",
+       "short": "Ch 15 Smartbook",
+       "order": 5,
+       "count": 10,
+       "file": "his201-ch15-smartbook.json"
+      },
+      {
+       "id": "his201-ch16-smartbook",
+       "title": "HIS-201 Ch 16 Smartbook",
+       "short": "Ch 16 Smartbook",
+       "order": 6,
+       "count": 10,
+       "file": "his201-ch16-smartbook.json"
       }
      ]
     },
@@ -2323,6 +2347,42 @@
    "order": 3,
    "count": 18,
    "file": "his201-ch16-quiz.json",
+   "subject": "HIS-201",
+   "subjectSlug": "his201",
+   "topic": "Ch 14-16 Quizzes",
+   "topicSlug": "ch-14-16-quizzes"
+  },
+  {
+   "id": "his201-ch14-smartbook",
+   "title": "HIS-201 Ch 14 Smartbook",
+   "short": "Ch 14 Smartbook",
+   "order": 4,
+   "count": 10,
+   "file": "his201-ch14-smartbook.json",
+   "subject": "HIS-201",
+   "subjectSlug": "his201",
+   "topic": "Ch 14-16 Quizzes",
+   "topicSlug": "ch-14-16-quizzes"
+  },
+  {
+   "id": "his201-ch15-smartbook",
+   "title": "HIS-201 Ch 15 Smartbook",
+   "short": "Ch 15 Smartbook",
+   "order": 5,
+   "count": 10,
+   "file": "his201-ch15-smartbook.json",
+   "subject": "HIS-201",
+   "subjectSlug": "his201",
+   "topic": "Ch 14-16 Quizzes",
+   "topicSlug": "ch-14-16-quizzes"
+  },
+  {
+   "id": "his201-ch16-smartbook",
+   "title": "HIS-201 Ch 16 Smartbook",
+   "short": "Ch 16 Smartbook",
+   "order": 6,
+   "count": 10,
+   "file": "his201-ch16-smartbook.json",
    "subject": "HIS-201",
    "subjectSlug": "his201",
    "topic": "Ch 14-16 Quizzes",

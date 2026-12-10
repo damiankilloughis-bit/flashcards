@@ -40,6 +40,7 @@ const S = {
   lastRoute: '#/',
 };
 window.__fc = S; // handy for debugging / tests
+S._render = () => renderCard(); // test hook
 
 function saveSettings() { LS.set(K.settings, S.settings); syncSettingInputs(); }
 function syncSettingInputs() {
@@ -81,6 +82,7 @@ function show(view) {
   $('#study-menu').hidden = true;
   if (view !== 'study') $('#toast').hidden = true;
   window.scrollTo(0, 0);
+  if (view === 'study') fitAll();
 }
 async function route() {
   const h = location.hash || '#/';
@@ -319,8 +321,35 @@ function undo() {
 // ---------- card rendering ----------
 function setFace(el, text, isTerm) {
   el.textContent = text;
-  el.className = 'face-text' + (isTerm ? ' term' : '') + (text.length > 160 ? ' long' : '');
+  el.className = 'face-text' + (isTerm ? ' term' : '');
+  el.style.fontSize = '';
+  fitFace(el);
 }
+// Auto-fit: shrink the font (from the normal size down to a readable minimum) until the
+// text fits inside its face with no scrolling. Short cards keep the big text.
+// If a card is too long even at the minimum, the face scrolls as before.
+const FIT = { term: [30, 14], def: [24, 13] };
+function fitFace(el) {
+  const box = el.parentElement; // .face-inner
+  if (!box || !box.clientHeight) return; // hidden: refit when shown or resized
+  const [max, min] = FIT[el.classList.contains('term') ? 'term' : 'def'];
+  el.style.fontSize = max + 'px';
+  const fits = () => box.scrollHeight <= box.clientHeight + 1;
+  if (fits()) return;
+  // binary search the largest whole-pixel size that fits
+  let lo = min, hi = max, best = min;
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    el.style.fontSize = mid + 'px';
+    if (fits()) { best = mid; lo = mid + 1; } else hi = mid - 1;
+  }
+  el.style.fontSize = best + 'px';
+}
+function fitAll() { document.querySelectorAll('#stage .face-text').forEach(fitFace); }
+if ('ResizeObserver' in window) new ResizeObserver(() => fitAll()).observe(document.getElementById('stage'));
+window.addEventListener('resize', fitAll);
+window.addEventListener('orientationchange', () => setTimeout(fitAll, 250));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
 function renderCard() {
   const r = S.prog.round, card = curCard();
   const defFirst = !!S.settings.defFirst;

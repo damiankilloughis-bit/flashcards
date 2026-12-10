@@ -67,10 +67,9 @@ h1{font-size:26px;margin:0;font-weight:700;letter-spacing:.2px}
   display:flex;flex-direction:column;overflow:hidden}
 .face.back{transform:rotateY(180deg);background:#1b2230}
 .face-label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:14px 18px 0}
-.face-inner{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;padding:10px 22px}
-.face-text{margin:auto 0;width:100%;font-size:24px;line-height:1.4;white-space:pre-wrap;word-wrap:break-word}
+.face-inner{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;padding:10px 22px}
+.face-text{margin:auto 0;flex:none;width:100%;font-size:24px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word}
 .face-text.term{font-size:30px;font-weight:650;text-align:center;line-height:1.25}
-.face-text.long{font-size:20px}
 .hint{text-align:center;font-size:12px;color:var(--muted);padding:6px 0 12px}
 .stamp{position:absolute;top:22px;z-index:3;font-weight:800;font-size:22px;letter-spacing:.06em;padding:6px 12px;border-radius:10px;border:3px solid;opacity:0;pointer-events:none}
 .stamp.know{left:18px;color:var(--green);border-color:var(--green);transform:rotate(-12deg)}

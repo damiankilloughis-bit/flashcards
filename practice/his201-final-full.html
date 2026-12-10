@@ -10,7 +10,7 @@ h1{font-size:18px;margin:0}a{color:var(--accent)}.btn{border:1px solid var(--lin
 .note{color:var(--muted);font-size:14px;margin:12px 0}textarea{width:100%;min-height:110px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:15px system-ui}
 .res{font-size:15px}.res table{border-collapse:collapse;width:100%;margin:8px 0}.res td,.res th{border-bottom:1px solid var(--line);padding:6px;text-align:left}.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:var(--panel2);border:1px solid var(--line);margin-left:6px}
 .weak{color:#fca5a5}.strong{color:#86efac}ul.k{margin:6px 0 0 18px;padding:0}ul.k li{margin:3px 0}
-</style></head><body><div class="wrap">
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#111418ee;border-top:1px solid #2c3441;backdrop-filter:blur(6px)}.sticky .btn{margin:0;font-weight:700}.sticky .sn{color:#9aa4b2;font-size:13px}.wrap{padding-bottom:90px!important}</style></head><body><div class="wrap">
 <div class="top"><h1 id="ttl">HIS-201 Unit 4 Final: Full Practice Exam (All 408 Questions)</h1><div><span id="tm" class="pill"></span><button class="btn" id="tbtn" onclick="startTimer()">Start timer</button></div></div>
 <div class="note"><b>All 408 practice questions in one exam</b>, in random order (Ch 14: 123, Ch 15: 99, Ch 16: 183, Ch 12: 3 for Harriet Tubman; 50 true/false). Every one of the 49 terms on the Unit 4 Exam Study Guide is covered. Questions and choices reshuffle on every load. The timer is optional: press “Start timer” for 450 minutes (7.5 hours, which is 60 minutes per 55 questions scaled), or just don’t press it. Every explanation quotes the Davidson textbook with page numbers and says why each wrong choice is wrong. After grading you get your score by chapter (under 80% is flagged), a weak-terms list, “Retake missed only,” full retake, and “Copy my wrong answers.” <a href="his201-final.html">All exams</a></div>
 <div id="mode" class="note"></div>
@@ -65,5 +65,22 @@ function fullRetake(){missedOnly=false;build(RAW.map((_,i)=>i));render();window.
 function copyWrong(){const out=[];I.forEach((o,i)=>{if(o.t!=='q'||ans[i]===o.a)return;out.push(`${CH[o.ch]}\nQ: ${o.q.replace(/<[^>]+>/g,'')}\nMy answer: ${ans[i]===undefined?'(blank)':o.c[ans[i]][0]}\nCorrect: ${o.c[o.a][0]}\n`)});
  const s=out.join('\n')||'No wrong answers.';(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>document.getElementById('cp').textContent='Copied '+out.length+' wrong answers.').catch(()=>{document.getElementById('cp').innerHTML='<textarea>'+s+'</textarea>'})}
 let tint=null;function startTimer(){if(tint)return;let s=MIN*60;const el=document.getElementById('tm');tint=setInterval(()=>{s--;el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0){clearInterval(tint);el.textContent='Time!';}},1000);document.getElementById('tbtn').style.display='none'}
+
+// Mid-exam "Retake missed": grade only the questions answered so far, show that score, then retake just the missed ones.
+function retakeMissedSoFar(){
+ const note=document.getElementById('sticknote');
+ const done=[];I.forEach((o,i)=>{if(o.t==='q'&&ans[i]!==undefined)done.push(i)});
+ if(!done.length){note.textContent='Answer some questions first.';return}
+ let right=0;const miss=[];
+ done.forEach(i=>{const o=I[i];const ok=ans[i]===o.a;if(ok)right++;else miss.push(o.id);
+  let h='<div class="x">'+(ok?'<b style="color:var(--ok)">Correct.</b> ':'<b style="color:var(--bad)">Incorrect.</b> ')+o.x+(o.terms&&o.terms.length?'<div style="margin-top:6px;color:var(--muted)">Study-guide term'+(o.terms.length>1?'s':'')+': '+o.terms.join(', ')+'</div>':'')+'</div>';
+  o.c.forEach((c,j)=>{const el=document.getElementById(`c${i}_${j}`);if(j===o.a)el.classList.add('ok');else if(j===ans[i])el.classList.add('bad');
+   if(c[1])h+=`<div class="why"><b>${o.fixed?c[0]:String.fromCharCode(65+j)}:</b> ${c[1]}</div>`});
+  document.getElementById('x'+i).innerHTML=h});
+ const n=done.length,sc=`${right} / ${n} (${Math.round(100*right/n)}%)`;
+ if(!miss.length){note.textContent=`So far: ${sc}. No misses yet.`;return}
+ const ids=miss.map(id=>RAW.findIndex(o=>o.id===id));missedOnly=true;build(ids);render();
+ document.getElementById('mode').innerHTML=`<b>Retake: missed questions only</b> (${ids.length} missed of the ${n} answered so far, which scored ${sc}; reshuffled). <button class="btn" onclick="fullRetake()">Back to full exam</button>`;
+ note.textContent='';window.scrollTo(0,0)}
 fullRetake();
-</script></body></html>
+</script><div class="sticky" id="sticky"><button class="btn p" onclick="retakeMissedSoFar()">Retake missed</button><span class="sn" id="sticknote"></span></div></body></html>

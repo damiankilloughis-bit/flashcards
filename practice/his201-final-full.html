@@ -10,7 +10,8 @@ h1{font-size:18px;margin:0}a{color:var(--accent)}.btn{border:1px solid var(--lin
 .note{color:var(--muted);font-size:14px;margin:12px 0}textarea{width:100%;min-height:110px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:15px system-ui}
 .res{font-size:15px}.res table{border-collapse:collapse;width:100%;margin:8px 0}.res td,.res th{border-bottom:1px solid var(--line);padding:6px;text-align:left}.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:var(--panel2);border:1px solid var(--line);margin-left:6px}
 .weak{color:#fca5a5}.strong{color:#86efac}ul.k{margin:6px 0 0 18px;padding:0}ul.k li{margin:3px 0}
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#111418ee;border-top:1px solid #2c3441;backdrop-filter:blur(6px)}.sticky .btn{margin:0;font-weight:700}.sticky .sn{color:#9aa4b2;font-size:13px}.wrap{padding-bottom:90px!important}</style></head><body><div class="wrap">
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#111418ee;border-top:1px solid #2c3441;backdrop-filter:blur(6px)}.sticky .btn{margin:0;font-weight:700;padding:10px 16px}.sticky .sn{color:#9aa4b2;font-size:13px;flex-basis:100%;text-align:center}.sticky .sn:empty{display:none}.wrap{padding-bottom:110px!important}
+.card.locked .ch{cursor:default}</style></head><body><div class="wrap">
 <div class="top"><h1 id="ttl">HIS-201 Unit 4 Final: Full Practice Exam (All 408 Questions)</h1><div><span id="tm" class="pill"></span><button class="btn" id="tbtn" onclick="startTimer()">Start timer</button></div></div>
 <div class="note"><b>All 408 practice questions in one exam</b>, in random order (Ch 14: 123, Ch 15: 99, Ch 16: 183, Ch 12: 3 for Harriet Tubman; 50 true/false). Every one of the 49 terms on the Unit 4 Exam Study Guide is covered. Questions and choices reshuffle on every load. The timer is optional: press “Start timer” for 450 minutes (7.5 hours, which is 60 minutes per 55 questions scaled), or just don’t press it. Every explanation quotes the Davidson textbook with page numbers and says why each wrong choice is wrong. After grading you get your score by chapter (under 80% is flagged), a weak-terms list, “Retake missed only,” full retake, and “Copy my wrong answers.” <a href="his201-final.html">All exams</a></div>
 <div id="mode" class="note"></div>
@@ -38,7 +39,7 @@ function render(){const box=document.getElementById('qs');box.innerHTML='';const
    <button class="btn" onclick="reveal(${i})">Reveal model answer</button><div id="x${i}"></div>`}
   box.appendChild(d)});
  document.getElementById('res').style.display='none';document.getElementById('endcard').style.display='block'}
-function pick(i,k){if(graded)return;ans[i]=k;I[i].c.forEach((_,j)=>document.getElementById(`c${i}_${j}`).classList.toggle('sel',j===k))}
+function pick_orig(i,k){if(graded)return;ans[i]=k;I[i].c.forEach((_,j)=>document.getElementById(`c${i}_${j}`).classList.toggle('sel',j===k))}
 function reveal(i){const o=I[i];document.getElementById('x'+i).innerHTML=`<div class="x"><b>Model answer:</b> ${o.model}<div style="margin-top:6px"><b>Key points checklist</b> (tick what you covered):</div><ul class="k">${o.keys.map((k,j)=>`<li><label><input type="checkbox" id="k${i}_${j}"> ${k}</label></li>`).join('')}</ul>
  <div style="margin-top:8px">Self-mark: <button class="btn" id="sm${i}_1" onclick="selfMark(${i},1)">Got it</button><button class="btn" id="sm${i}_0" onclick="selfMark(${i},0)">Missed it</button></div></div>`}
 function selfMark(i,v){I[i].self=v;[0,1].forEach(z=>document.getElementById(`sm${i}_${z}`).classList.toggle('p',z===v))}
@@ -66,21 +67,60 @@ function copyWrong(){const out=[];I.forEach((o,i)=>{if(o.t!=='q'||ans[i]===o.a)r
  const s=out.join('\n')||'No wrong answers.';(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>document.getElementById('cp').textContent='Copied '+out.length+' wrong answers.').catch(()=>{document.getElementById('cp').innerHTML='<textarea>'+s+'</textarea>'})}
 let tint=null;function startTimer(){if(tint)return;let s=MIN*60;const el=document.getElementById('tm');tint=setInterval(()=>{s--;el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0){clearInterval(tint);el.textContent='Time!';}},1000);document.getElementById('tbtn').style.display='none'}
 
-// Mid-exam "Retake missed": grade only the questions answered so far, show that score, then retake just the missed ones.
+// ---------- partial submit / mid-exam retake (full exam only) ----------
+let locked=new Set();      // question indices already graded by "Submit answers"
+let partial=false;         // last results shown came from "Submit answers"
+const _build0=build;
+build=function(ids){_build0(ids);locked=new Set();partial=false};
+function pick(i,k){if(graded||locked.has(i))return;ans[i]=k;I[i].c.forEach((_,j)=>document.getElementById(`c${i}_${j}`).classList.toggle('sel',j===k))}
+function answeredIdx(){const d=[];I.forEach((o,i)=>{if(o.t==='q'&&ans[i]!==undefined)d.push(i)});return d}
+function lockQuestion(i){ // show right/wrong marking + explanation, and stop further changes
+ const o=I[i],k=ans[i],ok=k===o.a;
+ let h='<div class="x">'+(ok?'<b style="color:var(--ok)">Correct.</b> ':'<b style="color:var(--bad)">Incorrect.</b> ')+o.x+(o.terms&&o.terms.length?'<div style="margin-top:6px;color:var(--muted)">Study-guide term'+(o.terms.length>1?'s':'')+': '+o.terms.join(', ')+'</div>':'')+'</div>';
+ o.c.forEach((c,j)=>{const el=document.getElementById(`c${i}_${j}`);if(j===o.a)el.classList.add('ok');else if(j===k)el.classList.add('bad');
+  if(c[1])h+=`<div class="why"><b>${o.fixed?c[0]:String.fromCharCode(65+j)}:</b> ${c[1]}</div>`});
+ document.getElementById('x'+i).innerHTML=h;document.getElementById('q'+i).classList.add('locked');locked.add(i)}
+
+// Sticky "Submit answers": grade only the questions answered so far and show results for those.
+function submitAnswered(){
+ const note=document.getElementById('sticknote');
+ if(graded){note.textContent='Already submitted. Use “Retake full exam” to start over.';return}
+ const done=answeredIdx();
+ if(!done.length){note.textContent='Answer some questions first.';return}
+ let right=0,n=0;const by={};const miss=[];const tm={};
+ done.forEach(i=>{const o=I[i];n++;const b=by[o.ch]=by[o.ch]||[0,0];b[1]++;const ok=ans[i]===o.a;if(ok){right++;b[0]++}else miss.push(o.id);
+  (o.terms||[]).forEach(z=>{const a=tm[z]=tm[z]||[0,0];a[1]++;if(!ok)a[0]++});
+  lockQuestion(i)});
+ window._miss=miss;partial=true;
+ const total=I.filter(o=>o.t==='q').length,left=total-n;
+ let t=`<h2 style="margin:0 0 6px">Score so far: ${right} / ${n} answered (${n?Math.round(100*right/n):0}%)</h2><div class="note" style="margin:0 0 8px">${left} question${left===1?'':'s'} not answered yet ${left===1?'is':'are'} not counted. You can keep answering them and press “Submit answers” again to update this.</div><table><tr><th>Chapter</th><th>Score</th><th></th></tr>`;
+ Object.keys(CH).filter(c=>by[c]).forEach(c=>{const[a,b]=by[c];const p=Math.round(100*a/b);t+=`<tr><td>${CH[c]}</td><td>${a} / ${b}</td><td class="${p<80?'weak':'strong'}">${p}%${p<80?' · weak spot':''}</td></tr>`});
+ t+='</table>';
+ const wk=Object.keys(tm).filter(z=>tm[z][0]>0).sort((a,b)=>tm[b][0]/tm[b][1]-tm[a][0]/tm[a][1]||tm[b][0]-tm[a][0]);
+ t+=wk.length?`<h3 style="margin:12px 0 4px">Weak terms (${wk.length}) — study-guide terms you missed</h3><div class="note" style="margin:0 0 6px">Missed / answered questions on that term. Re-read these terms in the book and your flashcards.</div><ul class="k">${wk.map(z=>`<li class="weak"><b>${z}</b> — missed ${tm[z][0]} of ${tm[z][1]}</li>`).join('')}</ul>`:'<div class="note">No weak terms — every study-guide term in the answered questions was answered correctly.</div>';
+ t+=(miss.length?`<button class="btn p" onclick="retakeMissed()">Retake missed only (${miss.length})</button>`:'<div class="note">No misses — nothing to retake.</div>')+
+ `<button class="btn" onclick="fullRetake()">Retake full exam</button><button class="btn" onclick="copyWrong()">Copy my wrong answers</button><div id="cp" class="note"></div>`;
+ const r=document.getElementById('res');r.innerHTML=t;r.style.display='block';
+ note.textContent='';r.scrollIntoView({behavior:'smooth'})}
+
+// Sticky mid-exam "Retake missed": grade only the questions answered so far, show that score, then retake just the missed ones.
 function retakeMissedSoFar(){
  const note=document.getElementById('sticknote');
- const done=[];I.forEach((o,i)=>{if(o.t==='q'&&ans[i]!==undefined)done.push(i)});
+ const done=answeredIdx();
  if(!done.length){note.textContent='Answer some questions first.';return}
  let right=0;const miss=[];
- done.forEach(i=>{const o=I[i];const ok=ans[i]===o.a;if(ok)right++;else miss.push(o.id);
-  let h='<div class="x">'+(ok?'<b style="color:var(--ok)">Correct.</b> ':'<b style="color:var(--bad)">Incorrect.</b> ')+o.x+(o.terms&&o.terms.length?'<div style="margin-top:6px;color:var(--muted)">Study-guide term'+(o.terms.length>1?'s':'')+': '+o.terms.join(', ')+'</div>':'')+'</div>';
-  o.c.forEach((c,j)=>{const el=document.getElementById(`c${i}_${j}`);if(j===o.a)el.classList.add('ok');else if(j===ans[i])el.classList.add('bad');
-   if(c[1])h+=`<div class="why"><b>${o.fixed?c[0]:String.fromCharCode(65+j)}:</b> ${c[1]}</div>`});
-  document.getElementById('x'+i).innerHTML=h});
+ done.forEach(i=>{const ok=ans[i]===I[i].a;if(ok)right++;else miss.push(I[i].id);lockQuestion(i)});
  const n=done.length,sc=`${right} / ${n} (${Math.round(100*right/n)}%)`;
  if(!miss.length){note.textContent=`So far: ${sc}. No misses yet.`;return}
  const ids=miss.map(id=>RAW.findIndex(o=>o.id===id));missedOnly=true;build(ids);render();
  document.getElementById('mode').innerHTML=`<b>Retake: missed questions only</b> (${ids.length} missed of the ${n} answered so far, which scored ${sc}; reshuffled). <button class="btn" onclick="fullRetake()">Back to full exam</button>`;
  note.textContent='';window.scrollTo(0,0)}
+
+// After a partial submit, "Copy my wrong answers" lists only answered questions that were wrong.
+const _copyWrong0=copyWrong;
+copyWrong=function(){
+ if(!partial||graded)return _copyWrong0();
+ const out=[];I.forEach((o,i)=>{if(o.t!=='q'||ans[i]===undefined||ans[i]===o.a)return;out.push(`${CH[o.ch]}\nQ: ${o.q.replace(/<[^>]+>/g,'')}\nMy answer: ${o.c[ans[i]][0]}\nCorrect: ${o.c[o.a][0]}\n`)});
+ const s=out.join('\n')||'No wrong answers.';(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>document.getElementById('cp').textContent='Copied '+out.length+' wrong answers.').catch(()=>{document.getElementById('cp').innerHTML='<textarea>'+s+'</textarea>'})}
 fullRetake();
-</script><div class="sticky" id="sticky"><button class="btn p" onclick="retakeMissedSoFar()">Retake missed</button><span class="sn" id="sticknote"></span></div></body></html>
+</script><div class="sticky" id="sticky"><button class="btn p" id="btn-submit-answers" onclick="submitAnswered()">Submit answers</button><button class="btn" id="btn-retake-missed" onclick="retakeMissedSoFar()">Retake missed</button><span class="sn" id="sticknote"></span></div></body></html>

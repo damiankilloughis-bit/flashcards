@@ -157,7 +157,7 @@ render=function(){
  _render1();
  const m=document.getElementById('mode');
  if(practiceSet&&!missedOnly){
-  m.innerHTML=`<b>Practice: ${escH(practiceSet.label)} (${practiceSet.ids.length} question${practiceSet.ids.length===1?'':'s'})</b>, shuffled from all 408. <button class="btn" onclick="fullRetake()">Back to full exam</button>`;
+  m.innerHTML=`<b>Practice: ${escH(practiceSet.label)} (${practiceSet.ids.length} question${practiceSet.ids.length===1?'':'s'})</b>, shuffled${RAW.length===408?' from all 408':''}. <button class="btn" onclick="fullRetake()">Back to full exam</button>`;
  }else if(practiceSet&&missedOnly&&inSetRetake){
   m.innerHTML+=` <button class="btn" onclick="backToSet()">Back to practice set</button>`;
  }};

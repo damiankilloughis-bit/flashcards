@@ -11,7 +11,13 @@ h1{font-size:18px;margin:0}a{color:var(--accent)}.btn{border:1px solid var(--lin
 .res{font-size:15px}.res table{border-collapse:collapse;width:100%;margin:8px 0}.res td,.res th{border-bottom:1px solid var(--line);padding:6px;text-align:left}.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:var(--panel2);border:1px solid var(--line);margin-left:6px}
 .weak{color:#fca5a5}.strong{color:#86efac}ul.k{margin:6px 0 0 18px;padding:0}ul.k li{margin:3px 0}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#111418ee;border-top:1px solid #2c3441;backdrop-filter:blur(6px)}.sticky .btn{margin:0;font-weight:700;padding:10px 16px}.sticky .sn{color:#9aa4b2;font-size:13px;flex-basis:100%;text-align:center}.sticky .sn:empty{display:none}.wrap{padding-bottom:110px!important}
-.card.locked .ch{cursor:default}</style></head><body><div class="wrap">
+.card.locked .ch{cursor:default}
+#res tr.tap{cursor:pointer}#res tr.tap td:first-child{text-decoration:underline;text-underline-offset:3px}
+#res tr.tap:active td{background:#1e3a5f}
+#res .go{color:var(--accent);font-size:13px;font-weight:700;white-space:nowrap;margin-left:6px}
+#res li.tap{cursor:pointer;padding:6px 0}#res li.tap b{text-decoration:underline;text-underline-offset:3px}
+#res .pbtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}#res .pbtns .btn{margin:0}
+#mode .btn{margin-left:6px}</style></head><body><div class="wrap">
 <div class="top"><h1 id="ttl">HIS-201 Unit 4 Final: Full Practice Exam (All 408 Questions)</h1><div><span id="tm" class="pill"></span><button class="btn" id="tbtn" onclick="startTimer()">Start timer</button></div></div>
 <div class="note"><b>All 408 practice questions in one exam</b>, in random order (Ch 14: 123, Ch 15: 99, Ch 16: 183, Ch 12: 3 for Harriet Tubman; 50 true/false). Every one of the 49 terms on the Unit 4 Exam Study Guide is covered. Questions and choices reshuffle on every load. The timer is optional: press “Start timer” for 450 minutes (7.5 hours, which is 60 minutes per 55 questions scaled), or just don’t press it. Every explanation quotes the Davidson textbook with page numbers and says why each wrong choice is wrong. After grading you get your score by chapter (under 80% is flagged), a weak-terms list, “Retake missed only,” full retake, and “Copy my wrong answers.” <a href="his201-final.html">All exams</a></div>
 <div id="mode" class="note"></div>
@@ -122,5 +128,84 @@ copyWrong=function(){
  if(!partial||graded)return _copyWrong0();
  const out=[];I.forEach((o,i)=>{if(o.t!=='q'||ans[i]===undefined||ans[i]===o.a)return;out.push(`${CH[o.ch]}\nQ: ${o.q.replace(/<[^>]+>/g,'')}\nMy answer: ${o.c[ans[i]][0]}\nCorrect: ${o.c[o.a][0]}\n`)});
  const s=out.join('\n')||'No wrong answers.';(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>document.getElementById('cp').textContent='Copied '+out.length+' wrong answers.').catch(()=>{document.getElementById('cp').innerHTML='<textarea>'+s+'</textarea>'})}
+
+// ---------- practice sets (full exam only) ----------
+let practiceSet=null, inSetRetake=false;
+const PRACTICE={ch:{},terms:{},weakCh:[],weakTerms:[]};
+const idxOfId=id=>RAW.findIndex(o=>o.id===id);
+const escH=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+
+function startPractice(kind,keys){
+ const ids=new Set();
+ if(kind==='ch') keys.forEach(c=>RAW.forEach((o,i)=>{if(o.ch===c)ids.add(i)}));
+ else keys.forEach(t=>RAW.forEach((o,i)=>{if((o.terms||[]).includes(t))ids.add(i)}));
+ if(!ids.size)return;
+ let label;
+ if(kind==='ch') label=keys.length===1?CH[keys[0]]:'weak spots ('+keys.map(c=>CH[c].split(' · ')[0]).join(', ')+')';
+ else label=keys.length===1?keys[0]:'all weak terms ('+keys.length+')';
+ practiceSet={label,ids:[...ids]};missedOnly=false;inSetRetake=false;
+ build(practiceSet.ids);render();window.scrollTo(0,0)}
+function practiceChapter(c){startPractice('ch',[c])}
+function practiceTerm(t){startPractice('term',[t])}
+function practiceWeakChapters(){if(PRACTICE.weakCh.length)startPractice('ch',PRACTICE.weakCh.slice())}
+function practiceWeakTerms(){if(PRACTICE.weakTerms.length)startPractice('term',PRACTICE.weakTerms.slice())}
+function backToSet(){if(!practiceSet)return;missedOnly=false;inSetRetake=false;build(practiceSet.ids);render();window.scrollTo(0,0)}
+
+// header for practice sets (and for "retake missed" started inside a set)
+const _render1=render;
+render=function(){
+ _render1();
+ const m=document.getElementById('mode');
+ if(practiceSet&&!missedOnly){
+  m.innerHTML=`<b>Practice: ${escH(practiceSet.label)} (${practiceSet.ids.length} question${practiceSet.ids.length===1?'':'s'})</b>, shuffled from all 408. <button class="btn" onclick="fullRetake()">Back to full exam</button>`;
+ }else if(practiceSet&&missedOnly&&inSetRetake){
+  m.innerHTML+=` <button class="btn" onclick="backToSet()">Back to practice set</button>`;
+ }};
+const _retakeMissed1=retakeMissed;
+retakeMissed=function(){inSetRetake=!!practiceSet;_retakeMissed1()};
+const _retakeSoFar1=retakeMissedSoFar;
+retakeMissedSoFar=function(){const was=practiceSet;_retakeSoFar1();if(was&&missedOnly&&practiceSet===was){inSetRetake=true;render_keepMode()}};
+function render_keepMode(){const m=document.getElementById('mode');if(practiceSet&&!m.innerHTML.includes('backToSet'))m.innerHTML+=` <button class="btn" onclick="backToSet()">Back to practice set</button>`}
+const _fullRetake1=fullRetake;
+fullRetake=function(){practiceSet=null;inSetRetake=false;_fullRetake1()};
+
+// make the results panel tappable
+function decorateResults(){
+ const res=document.getElementById('res');
+ if(!res||res.style.display==='none')return;
+ PRACTICE.ch={};PRACTICE.terms={};PRACTICE.weakCh=[];PRACTICE.weakTerms=[];
+ const rows=[...res.querySelectorAll('table tr')].slice(1);
+ rows.forEach(tr=>{
+  const tds=tr.querySelectorAll('td');if(tds.length<2)return;
+  const label=tds[0].textContent.trim();
+  const c=Object.keys(CH).find(k=>CH[k]===label);if(!c)return;
+  const n=RAW.filter(o=>o.ch===c).length;
+  tr.classList.add('tap');tr.setAttribute('role','button');tr.tabIndex=0;
+  tr.onclick=()=>practiceChapter(c);
+  tds[0].insertAdjacentHTML('beforeend',` <span class="go">Practice ${n} →</span>`);
+  if(/weak spot/.test(tr.textContent))PRACTICE.weakCh.push(c);
+ });
+ const lis=[...res.querySelectorAll('li.weak')];
+ lis.forEach(li=>{
+  const b=li.querySelector('b');if(!b)return;
+  const t=b.textContent.trim();
+  const n=RAW.filter(o=>(o.terms||[]).includes(t)).length;
+  if(!PRACTICE.weakTerms.includes(t))PRACTICE.weakTerms.push(t);
+  li.classList.add('tap');li.setAttribute('role','button');li.tabIndex=0;
+  li.onclick=()=>practiceTerm(t);
+  li.insertAdjacentHTML('beforeend',` <span class="go">Practice ${n} →</span>`);
+ });
+ let btns='';
+ if(PRACTICE.weakCh.length)btns+=`<button class="btn p" onclick="practiceWeakChapters()">Practice all weak spots (${PRACTICE.weakCh.length} chapter${PRACTICE.weakCh.length===1?'':'s'})</button>`;
+ if(rows.length)rows[0].closest('table').insertAdjacentHTML('afterend',btns?`<div class="pbtns">${btns}</div>`:'');
+ if(practiceSet)res.querySelectorAll('button[onclick="fullRetake()"]').forEach(b=>b.textContent='Back to full exam');
+ if(PRACTICE.weakTerms.length){
+  const ul=lis[0].closest('ul');
+  ul.insertAdjacentHTML('afterend',`<div class="pbtns"><button class="btn p" onclick="practiceWeakTerms()">Practice all weak terms (${PRACTICE.weakTerms.length})</button></div>`);
+ }}
+const _grade1=grade;
+grade=function(){_grade1();decorateResults()};
+const _submitAnswered1=submitAnswered;
+submitAnswered=function(){_submitAnswered1();decorateResults()};
 fullRetake();
 </script><div class="sticky" id="sticky"><button class="btn p" id="btn-submit-answers" onclick="submitAnswered()">Submit answers</button><button class="btn" id="btn-retake-missed" onclick="retakeMissedSoFar()">Retake missed</button><span class="sn" id="sticknote"></span></div></body></html>
